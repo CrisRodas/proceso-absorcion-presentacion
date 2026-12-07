@@ -160,10 +160,10 @@
   .dos > div:last-child{display:flex;flex-direction:column;justify-content:space-between}
   .dos > div:first-child{display:flex;flex-direction:column;justify-content:space-between}
   .sub{font-size:14px;margin-bottom:6px}
-  .crit{grid-template-columns:190px 1fr 46px;font-size:17px;margin-bottom:0}
+  .crit{grid-template-columns:190px 1fr 66px;font-size:17px;margin-bottom:0}
   .crit .bar{height:18px;border-radius:9px}
   .crit .bar i{border-radius:9px}
-  .crit .pct{font-size:18px}
+  .crit .pct{font-size:17px;white-space:nowrap}
   .alerta{font-size:15px;padding:14px 18px;margin-top:0}
   .ruta{grid-template-columns:56px 1fr;padding:14px 20px;margin-bottom:0;gap:18px}
   .ruta .l{width:56px;height:56px;font-size:28px}
@@ -287,13 +287,14 @@
       <h2>La ruta se define con una rúbrica con puntaje, no por criterio individual</h2>
       <div class="dos">
         <div>
-          <div class="sub">Rúbrica (0 a 3 por criterio) <span class="tag">Propuesto</span></div>
-          <div class="crit"><span>Seguridad</span><div class="bar"><i style="width:100%"></i></div><span class="pct">25%</span></div>
-          <div class="crit"><span>Calidad del código</span><div class="bar"><i style="width:80%"></i></div><span class="pct">20%</span></div>
-          <div class="crit"><span>Datos</span><div class="bar"><i style="width:60%"></i></div><span class="pct">15%</span></div>
-          <div class="crit"><span>Alineación tecnológica</span><div class="bar"><i style="width:60%"></i></div><span class="pct">15%</span></div>
-          <div class="crit"><span>Operabilidad</span><div class="bar"><i style="width:60%"></i></div><span class="pct">15%</span></div>
-          <div class="crit"><span>Pruebas y documentación</span><div class="bar"><i style="width:40%"></i></div><span class="pct">10%</span></div>
+          <div class="sub">Peso de cada criterio (total 100 pts) <span class="tag">Propuesto</span></div>
+          <div class="crit"><span>Seguridad</span><div class="bar"><i style="width:100%"></i></div><span class="pct">25 pts</span></div>
+          <div class="crit"><span>Calidad del código</span><div class="bar"><i style="width:80%"></i></div><span class="pct">20 pts</span></div>
+          <div class="crit"><span>Datos</span><div class="bar"><i style="width:60%"></i></div><span class="pct">15 pts</span></div>
+          <div class="crit"><span>Alineación tecnológica</span><div class="bar"><i style="width:60%"></i></div><span class="pct">15 pts</span></div>
+          <div class="crit"><span>Operabilidad</span><div class="bar"><i style="width:60%"></i></div><span class="pct">15 pts</span></div>
+          <div class="crit"><span>Pruebas y documentación</span><div class="bar"><i style="width:40%"></i></div><span class="pct">10 pts</span></div>
+          <p class="nota" style="margin:0"><b>Cada criterio se califica de 0 a 3.</b> Puntaje final = suma ponderada, sobre 100.</p>
           <div class="alerta"><b>Override:</b> un hallazgo crítico de seguridad o datos obliga a revisar la ruta, sin importar el puntaje.</div>
         </div>
         <div>
