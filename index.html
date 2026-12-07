@@ -202,6 +202,22 @@
   .panel li{font-size:18.5px;margin-bottom:8px}
   .cols{margin-top:34px}
 
+  /* Modo presentación: una diapositiva a la vez, escalada a la pantalla */
+  body.present{overflow:hidden}
+  body.present .deck{position:fixed;inset:0;display:block;padding:0;gap:0}
+  body.present .slide{display:none;position:absolute;left:50%;top:50%;margin:0;border-radius:0;box-shadow:none;transform:translate(-50%,-50%) scale(var(--s,1))}
+  body.present .slide.active{display:flex}
+  .hint{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(11,18,32,.82);color:#cfe3e3;font-size:13px;padding:7px 14px;border-radius:20px;opacity:0;transition:opacity .5s;pointer-events:none;z-index:10;white-space:nowrap}
+  .hint.show{opacity:1}
+  /* Slide 6: total */
+  .total{align-self:center;margin-top:16px;background:var(--azul);color:#fff;border-radius:30px;padding:10px 26px;font-size:18px}
+  .total b{color:#7fe3e4}
+  /* Slide 7: decisiones */
+  .pasos{margin-top:22px;display:flex;align-items:center;gap:14px;color:#c4dadb;font-size:16px}
+  .pasos .st{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:8px 14px;color:#fff}
+  .pasos .ar{color:#7fe3e4}
+  .panel.pide{background:rgba(42,157,159,.16);border-color:rgba(127,227,228,.4)}
+
   @media print{
     @page{size:1280px 720px;margin:0}
     html,body{background:#fff}
@@ -209,6 +225,10 @@
     .slide{box-shadow:none;border-radius:0;break-after:page;page-break-after:always;width:1280px;height:720px}
     .slide:last-child{break-after:auto;page-break-after:auto}
     *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body.present{overflow:visible}
+    body.present .deck{position:static;display:flex}
+    body.present .slide,body.present .slide.active{display:flex!important;position:relative!important;left:auto!important;top:auto!important;transform:none!important}
+    .hint{display:none}
   }
 </style>
 </head>
@@ -301,7 +321,7 @@
           <div class="sub">Cuatro rutas posibles</div>
           <div class="ruta"><div class="l">A</div><div><h3>Estandarización directa<span>≥ 70 pts</span></h3><p>Se incorpora al núcleo correspondiente y se corrigen brechas.</p></div></div>
           <div class="ruta"><div class="l">B</div><div><h3>Estabilización y reescritura<span>40 a 69 pts</span></h3><p>Se asegura de forma temporal y se reconstruye en el estándar.</p></div></div>
-          <div class="ruta"><div class="l">C</div><div><h3>Retiro o consolidación<span>&lt; 40 pts o duplicada</span></h3><p>Se migran los datos históricos y se apaga de forma controlada.</p></div></div>
+          <div class="ruta"><div class="l">C</div><div><h3>Retiro o consolidación<span>&lt; 40 pts o duplicada</span></h3><p>Si no es crítica: se migran los datos y se apaga. Si es crítica: se trata como Ruta B.</p></div></div>
           <div class="ruta"><div class="l">D</div><div><h3>Tecnología fuera del alcance oficial</h3><p>El Comité decide: reconstruir, excepción temporal con plazo, o retirar.</p></div></div>
         </div>
       </div>
@@ -349,6 +369,7 @@
         <div class="hito"><div class="pt">2–4 sem</div><h3>Soporte reforzado</h3><p>Etapa 3</p></div>
       </div>
       <p class="nota" style="text-align:center;margin-top:16px">Días hábiles. La duración de ejecución, QA y pruebas de usuario se fija en el plan de transición de cada aplicación.</p>
+      <div class="total"><b>25 días hábiles</b> desde la solicitud hasta iniciar la ejecución</div>
       <div class="abajo">
         <div class="caja esc">
           <h3>Escalamiento</h3>
@@ -374,32 +395,56 @@
 
   <!-- 7. PROXIMOS PASOS -->
   <section class="slide final">
-    <span class="eyebrow" style="align-self:flex-start">Próximos pasos</span>
-    <h2>Queremos su retroalimentación antes de oficializar el proceso</h2>
+    <span class="eyebrow" style="align-self:flex-start">Qué necesitamos de ustedes</span>
+    <h2>Tres decisiones hoy y su retroalimentación sobre el resto</h2>
     <div class="cols">
-      <div class="panel">
-        <h3>Decisiones a validar</h3>
+      <div class="panel pide">
+        <h3>Decisiones que pedimos hoy</h3>
         <ul>
-          <li>Regla de decisión del Comité (mayoría o unanimidad).</li>
+          <li>Composición del Comité de Dictamen y su regla de decisión (mayoría o unanimidad).</li>
+          <li>Dueño y aprobador del proceso.</li>
+          <li>Autorizar el piloto con la primera aplicación que llegue.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Para validar con su retroalimentación</h3>
+        <ul>
           <li>Plazos por etapa.</li>
           <li>Pesos y umbrales de la rúbrica.</li>
           <li>Duración del soporte reforzado.</li>
           <li>Participación de Legal.</li>
         </ul>
       </div>
-      <div class="panel">
-        <h3>Siguientes pasos</h3>
-        <ul>
-          <li>Definir dueño y aprobador del proceso.</li>
-          <li>Incorporar los comentarios de esta sesión.</li>
-          <li>Publicar la versión final.</li>
-          <li>Piloto con la primera aplicación que llegue.</li>
-        </ul>
-      </div>
     </div>
+    <div class="pasos"><span>Después:</span><span class="st">Incorporar comentarios</span><span class="ar">→</span><span class="st">Publicar versión final</span><span class="ar">→</span><span class="st">Iniciar piloto</span></div>
     <div class="pregunta">¿Qué ajustaríamos antes de oficializarlo?</div>
   </section>
 
 </div>
+
+<div class="hint" id="hint">← → para navegar · F pantalla completa · G ver todas</div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')),i=0,b=document.body,hint=document.getElementById('hint'),t;
+  function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);document.documentElement.style.setProperty('--s',s)}
+  function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach(function(s,k){s.classList.toggle('active',k===i)});
+    if(b.classList.contains('present'))history.replaceState(null,'','#'+(i+1))}
+  function flash(){hint.classList.add('show');clearTimeout(t);t=setTimeout(function(){hint.classList.remove('show')},3500)}
+  function toggle(){b.classList.toggle('present');if(!b.classList.contains('present')){slides.forEach(function(s){s.classList.remove('active')})}else{show(i);fit()}}
+  document.addEventListener('keydown',function(e){
+    if(!b.classList.contains('present')){if(e.key==='g'||e.key==='G')toggle();return}
+    var k=e.key;
+    if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].indexOf(k)>-1){e.preventDefault();show(i+1)}
+    else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].indexOf(k)>-1){e.preventDefault();show(i-1)}
+    else if(k==='Home')show(0);else if(k==='End')show(slides.length-1);
+    else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+    else if(k==='g'||k==='G')toggle();
+  });
+  document.addEventListener('click',function(e){if(b.classList.contains('present'))show(e.clientX>innerWidth/2?i+1:i-1)});
+  addEventListener('resize',fit);
+  var h=parseInt(location.hash.slice(1),10);if(h)i=h-1;
+  b.classList.add('present');fit();show(i);flash();
+})();
+</script>
 </body>
 </html>
